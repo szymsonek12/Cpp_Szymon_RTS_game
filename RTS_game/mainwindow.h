@@ -18,8 +18,27 @@ public:
     explicit MainWindow(QWidget *parent = nullptr);
     ~MainWindow() override;
 
+    int previousFood;
+    int previousWood;
+    int previousStone;
+    int previousPopulation;
+
+
+private slots:
+    void on_btnNextDay_clicked();
+
+    void on_btnBuildFarm_clicked();
+
+    void on_btnBuildHouse_clicked();
+
+    void on_btnBuildLumberCamp_clicked();
+
+    void on_btnBuildQuarry_clicked();
+
 private:
     Ui::MainWindow *ui;
+
+    void updateUI();
 
     Kingdom kingdom;
 };

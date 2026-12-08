@@ -57,7 +57,16 @@ void Kingdom::nextDay()
 
     if(food < 0)
     {
+        int starvingPeople = -food;
+
         food = 0;
+
+        population -= starvingPeople;
+
+        if(population < 0)
+        {
+            population = 0;
+        }
     }
 }
 
