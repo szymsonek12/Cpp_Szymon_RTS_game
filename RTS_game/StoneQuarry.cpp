@@ -1,11 +1,12 @@
 #include "StoneQuarry.h"
+#include "Kingdom.h"
 
 Quarry::Quarry()
     : Building("Quarry", 150)
 {
 }
 
-int Quarry::produce()
+void Quarry::produce(Kingdom& kingdom)
 {
-    return 10;
+    kingdom.addStone(10);
 }

@@ -1,13 +1,13 @@
 #include "House.h"
+#include "Kingdom.h"
 
 House::House()
     : Building("House", 150)
 {
 }
 
-int House::produce()
+void House::produce(Kingdom&)
 {
-    return 0;
 }
 
 int House::getPopulationCapacity() const

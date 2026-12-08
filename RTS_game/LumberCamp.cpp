@@ -1,11 +1,12 @@
 #include "LumberCamp.h"
+#include "Kingdom.h"
 
 LumberCamp::LumberCamp()
     : Building("Lumber Camp", 120)
 {
 }
 
-int LumberCamp::produce()
+void LumberCamp::produce(Kingdom& kingdom)
 {
-    return 15;
+    kingdom.addWood(15);
 }

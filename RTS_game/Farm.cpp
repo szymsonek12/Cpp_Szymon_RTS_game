@@ -1,11 +1,12 @@
 #include "Farm.h"
+#include "Kingdom.h"
 
 Farm::Farm()
     : Building("Farm", 100)
 {
 }
 
-int Farm::produce()
+void Farm::produce(Kingdom& kingdom)
 {
-    return 10;
+    kingdom.addFood(10);
 }

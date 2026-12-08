@@ -8,7 +8,7 @@ class LumberCamp : public Building
 public:
     LumberCamp();
 
-    int produce() override;
+    void produce(Kingdom& kingdom) override;
 };
 
 #endif // LUMBERCAMP_H

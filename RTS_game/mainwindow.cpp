@@ -2,7 +2,11 @@
 #include "ui_mainwindow.h"
 
 #include "Farm.h"
+#include "LumberCamp.h"
+#include "StoneQuarry.h"
 #include "House.h"
+
+
 
 #include <QDebug>
 
@@ -12,11 +16,12 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
 
-    kingdom.addBuilding(new Farm());
-    kingdom.addBuilding(new Farm());
-    kingdom.addBuilding(new House());
+    qDebug() << "Buildings:" << kingdom.getBuildingCount();
 
-    qDebug() << kingdom.getBuildingCount();
+    kingdom.buildFarm();
+
+    qDebug() << "Buildings:" << kingdom.getBuildingCount();
+
 }
 
 MainWindow::~MainWindow()

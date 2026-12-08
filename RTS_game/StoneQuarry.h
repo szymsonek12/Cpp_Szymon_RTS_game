@@ -8,7 +8,7 @@ class Quarry : public Building
 public:
     Quarry();
 
-    int produce() override;
+    void produce(Kingdom& kingdom) override;
 };
 
 #endif // QUARRY_H

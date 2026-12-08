@@ -13,7 +13,7 @@ class Farm : public Building
 public:
     Farm();
 
-    int produce() override;
+    void produce(Kingdom& kingdom) override;
 };
 
 #endif // FARM_H

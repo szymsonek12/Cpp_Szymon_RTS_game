@@ -26,8 +26,6 @@ private:
     /*
     Vereiste 6: useful and correct object composition (explain why)
     Een Kingdom bevat meerdere gebouwen die samen het koninkrijk vormen.
-    De gebouwen worden beheerd door Kingdom en maken deel uit van de
-    toestand van het koninkrijk.
     */
     std::vector<Building*> buildings;
 
@@ -38,6 +36,11 @@ public:
     void addBuilding(Building* building);
 
     void nextDay();
+
+    bool buildFarm();
+    bool buildHouse();
+    bool buildLumberCamp();
+    bool buildQuarry();
 
     int getBuildingCount() const;
 
@@ -58,4 +61,4 @@ public:
     void addMaxPopulation(int amount);
 };
 
-#endif
+#endif // KINGDOM_H

@@ -8,7 +8,7 @@ class House : public Building
 public:
     House();
 
-    int produce() override;
+    void produce(Kingdom& kingdom) override;
 
     int getPopulationCapacity() const;
 };
