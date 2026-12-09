@@ -5,16 +5,18 @@
 
 class Building;
 
+class Worker;
+
 class Kingdom
 {
+/*
+Vereiste 3: useful and correct encapsulation (explain why)
+Resources zoals gold, food, wood, stone en population zijn private.
+Daardoor kan de toestand van het kingdom enkel gecontroleerd gewijzigd
+worden via functies van Kingdom.
+*/
 private:
 
-    /*
-    Vereiste 3: useful and correct encapsulation (explain why)
-    Resources zijn private zodat ze enkel via de functies van Kingdom
-    gewijzigd kunnen worden. Hierdoor blijft de speltoestand geldig
-    en wordt ongecontroleerde toegang vermeden.
-    */
     int gold;
     int food;
     int wood;
@@ -23,11 +25,17 @@ private:
     int population;
     int maxPopulation;
 
+    void addWorker(Worker* worker);
+
+    std::vector<Building*> buildings;
+
     /*
     Vereiste 6: useful and correct object composition (explain why)
-    Een Kingdom bevat meerdere gebouwen die samen het koninkrijk vormen.
+    Een Kingdom bevat workers die deel uitmaken van het koninkrijk.
+    De workers worden door Kingdom beheerd en vormen samen de bevolking
+    van het koninkrijk.
     */
-    std::vector<Building*> buildings;
+    std::vector<Worker*> workers;
 
 public:
     Kingdom();
@@ -37,11 +45,26 @@ public:
 
     void nextDay();
 
+    void addGold(int amount);
+    void addFood(int amount);
+    void addWood(int amount);
+    void addStone(int amount);
+
+    void addPopulation(int amount);
+    void addMaxPopulation(int amount);
+
     bool buildFarm();
     bool buildHouse();
     bool buildLumberCamp();
     bool buildQuarry();
 
+    bool recruitFarmer();
+    bool recruitLumberjack();
+    bool recruitMiner();
+
+    int getFarmCount() const;
+    int getLumberCampCount() const;
+    int getQuarryCount() const;
     int getBuildingCount() const;
 
     int getGold() const;
@@ -52,13 +75,12 @@ public:
     int getPopulation() const;
     int getMaxPopulation() const;
 
-    void addGold(int amount);
-    void addFood(int amount);
-    void addWood(int amount);
-    void addStone(int amount);
+    int getFarmerCount() const;
+    int getLumberjackCount() const;
+    int getMinerCount() const;
+    int getWorkerCount() const;
+    int getFreePopulation() const;
 
-    void addPopulation(int amount);
-    void addMaxPopulation(int amount);
 };
 
 #endif // KINGDOM_H

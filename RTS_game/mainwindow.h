@@ -35,6 +35,13 @@ private slots:
 
     void on_btnBuildQuarry_clicked();
 
+
+    void on_btnRecruitFarmer_clicked();
+
+    void on_btnRecruitLumberjack_clicked();
+
+    void on_btnRecruitMiner_clicked();
+
 private:
     Ui::MainWindow *ui;
 

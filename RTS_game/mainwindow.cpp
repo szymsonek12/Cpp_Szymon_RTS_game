@@ -1,12 +1,15 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
+#include <QDebug>
 /*
+#include "Farmer.h"
+#include "Miner.h"
+#include "Lumberjack.h"
 #include "Farm.h"
 #include "LumberCamp.h"
 #include "StoneQuarry.h"
 #include "House.h"
 */
-#include <QDebug>
 
 void setColor(QLabel* label, int current, int previous)
 {
@@ -35,6 +38,11 @@ MainWindow::MainWindow(QWidget *parent)
     previousStone = kingdom.getStone();
     previousPopulation = kingdom.getPopulation();
 
+    kingdom.recruitFarmer();
+    kingdom.recruitLumberjack();
+    kingdom.recruitMiner();
+
+
     updateUI();
 }
 
@@ -59,7 +67,31 @@ void MainWindow::updateUI()
         "Buildings: "
         + QString::number(kingdom.getBuildingCount()));
 
+    ui->labelWorkers->setText(
+        "Workers: "
+        + QString::number(kingdom.getWorkerCount()));
 
+    ui->labelFreeWorkers->setText(
+        "Free Workers: "
+        + QString::number(kingdom.getFreePopulation()));
+
+    ui->labelFarmers->setText(
+        "Farmers: "
+        + QString::number(kingdom.getFarmerCount())
+        + " / "
+        + QString::number(kingdom.getFarmCount()));
+
+    ui->labelLumberjacks->setText(
+        "Lumberjacks: "
+        + QString::number(kingdom.getLumberjackCount())
+        + " / "
+        + QString::number(kingdom.getLumberCampCount()));
+
+    ui->labelMiners->setText(
+        "Miners: "
+        + QString::number(kingdom.getMinerCount())
+        + " / "
+        + QString::number(kingdom.getQuarryCount()));
 
     // FOOD
 
@@ -158,6 +190,7 @@ MainWindow::~MainWindow()
 {
     delete ui;
 }
+
 void MainWindow::on_btnNextDay_clicked()
 {
     kingdom.nextDay();
@@ -194,3 +227,21 @@ void MainWindow::on_btnBuildQuarry_clicked()
     updateUI();
 }
 
+
+void MainWindow::on_btnRecruitFarmer_clicked()
+{
+    kingdom.recruitFarmer();
+    updateUI();
+}
+
+void MainWindow::on_btnRecruitLumberjack_clicked()
+{
+    kingdom.recruitLumberjack();
+    updateUI();
+}
+
+void MainWindow::on_btnRecruitMiner_clicked()
+{
+    kingdom.recruitMiner();
+    updateUI();
+}

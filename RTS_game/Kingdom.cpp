@@ -4,6 +4,10 @@
 #include "StoneQuarry.h"
 #include "Farm.h"
 #include "LumberCamp.h"
+#include "Worker.h"
+#include "Farmer.h"
+#include "Lumberjack.h"
+#include "Miner.h"
 
 Kingdom::Kingdom()
     : gold(100),
@@ -21,6 +25,10 @@ Kingdom::~Kingdom()
     {
         delete building;
     }
+    for(Worker* worker : workers)
+    {
+        delete worker;
+    }
 }
 
 void Kingdom::addBuilding(Building* building)
@@ -35,17 +43,35 @@ void Kingdom::addBuilding(Building* building)
     }
 }
 
-/*
-Vereiste 5: useful and correct polymorphism (explain why)
-Door polymorphisme toe te passen op gebouwen kunnen we hieronder
-over alle gebouwen loopen als Building-objecten. De juiste produce()
-functie van elk gebouw wordt automatisch uitgevoerd.
-*/
+void Kingdom::addWorker(Worker* worker)
+{
+    if(getFreePopulation() <= 0)
+    {
+        delete worker;
+        return;
+    }
+
+    workers.push_back(worker);
+}
+
 void Kingdom::nextDay()
 {
     for(Building* building : buildings)
     {
         building->produce(*this);
+    }
+
+    /*
+    Vereiste 5: useful and correct polymorphism (explain why)
+    Door polymorphisme toe te passen op workers kunnen Farmer,
+    Lumberjack en Miner allemaal als Worker behandeld worden.
+    Hieronder wordt automatisch de juiste work()-functie uitgevoerd
+    afhankelijk van het echte workertype.
+    */
+
+    for(Worker* worker : workers)
+    {
+        worker->work(*this);
     }
 
     if(population < maxPopulation)
@@ -130,9 +156,161 @@ bool Kingdom::buildQuarry()
     return true;
 }
 
+int Kingdom::getFarmCount() const
+{
+    int count = 0;
+
+    for(Building* building : buildings)
+    {
+        if(dynamic_cast<Farm*>(building))
+        {
+            count++;
+        }
+    }
+
+    return count;
+}
+
+int Kingdom::getLumberCampCount() const
+{
+    int count = 0;
+
+    for(Building* building : buildings)
+    {
+        if(dynamic_cast<LumberCamp*>(building))
+        {
+            count++;
+        }
+    }
+
+    return count;
+}
+
+int Kingdom::getQuarryCount() const
+{
+    int count = 0;
+
+    for(Building* building : buildings)
+    {
+        if(dynamic_cast<Quarry*>(building))
+        {
+            count++;
+        }
+    }
+
+    return count;
+}
+
 int Kingdom::getBuildingCount() const
 {
     return buildings.size();
+}
+
+int Kingdom::getFarmerCount() const
+{
+    int count = 0;
+
+    for(Worker* worker : workers)
+    {
+        if(dynamic_cast<Farmer*>(worker))
+        {
+            count++;
+        }
+    }
+
+    return count;
+}
+
+bool Kingdom::recruitFarmer()
+{
+    if(getFreePopulation() <= 0)
+    {
+        return false;
+    }
+
+    if(getFarmerCount() >= getFarmCount())
+    {
+        return false;
+    }
+
+    workers.push_back(new Farmer());
+
+    return true;
+}
+
+int Kingdom::getLumberjackCount() const
+{
+    int count = 0;
+
+    for(Worker* worker : workers)
+    {
+        if(dynamic_cast<Lumberjack*>(worker))
+        {
+            count++;
+        }
+    }
+
+    return count;
+}
+
+bool Kingdom::recruitLumberjack()
+{
+    if(getFreePopulation() <= 0)
+    {
+        return false;
+    }
+
+    if(getLumberjackCount() >= getLumberCampCount())
+    {
+        return false;
+    }
+
+    workers.push_back(new Lumberjack());
+
+    return true;
+}
+
+int Kingdom::getMinerCount() const
+{
+    int count = 0;
+
+    for(Worker* worker : workers)
+    {
+        if(dynamic_cast<Miner*>(worker))
+        {
+            count++;
+        }
+    }
+
+    return count;
+}
+
+bool Kingdom::recruitMiner()
+{
+    if(getFreePopulation() <= 0)
+    {
+        return false;
+    }
+
+    if(getMinerCount() >= getQuarryCount())
+    {
+        return false;
+    }
+
+    workers.push_back(new Miner());
+
+    return true;
+}
+
+
+int Kingdom::getWorkerCount() const
+{
+    return workers.size();
+}
+
+int Kingdom::getFreePopulation() const
+{
+    return population - workers.size();
 }
 
 int Kingdom::getGold() const

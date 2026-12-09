@@ -102,7 +102,7 @@
     <property name="geometry">
      <rect>
       <x>10</x>
-      <y>590</y>
+      <y>540</y>
       <width>121</width>
       <height>51</height>
      </rect>
@@ -114,8 +114,8 @@
    <widget class="QPushButton" name="btnBuildHouse">
     <property name="geometry">
      <rect>
-      <x>130</x>
-      <y>590</y>
+      <x>370</x>
+      <y>540</y>
       <width>121</width>
       <height>51</height>
      </rect>
@@ -127,8 +127,8 @@
    <widget class="QPushButton" name="btnBuildLumberCamp">
     <property name="geometry">
      <rect>
-      <x>250</x>
-      <y>590</y>
+      <x>130</x>
+      <y>540</y>
       <width>121</width>
       <height>51</height>
      </rect>
@@ -140,8 +140,8 @@
    <widget class="QPushButton" name="btnBuildQuarry">
     <property name="geometry">
      <rect>
-      <x>370</x>
-      <y>590</y>
+      <x>250</x>
+      <y>540</y>
       <width>121</width>
       <height>51</height>
      </rect>
@@ -154,7 +154,7 @@
     <property name="geometry">
      <rect>
       <x>20</x>
-      <y>490</y>
+      <y>400</y>
       <width>151</width>
       <height>91</height>
      </rect>
@@ -164,6 +164,110 @@
 House 	(50W 20S)
 LumberCamp 	(20W 10S)
 Quarry 	(25W 15S)</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="labelWorkers">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>120</y>
+      <width>171</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Workers:</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="labelFreeWorkers">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>140</y>
+      <width>171</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Free Workers:</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btnRecruitFarmer">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>590</y>
+      <width>121</width>
+      <height>51</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Recruit Farmer</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btnRecruitLumberjack">
+    <property name="geometry">
+     <rect>
+      <x>130</x>
+      <y>590</y>
+      <width>121</width>
+      <height>51</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Recruit Lumberjack</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btnRecruitMiner">
+    <property name="geometry">
+     <rect>
+      <x>250</x>
+      <y>590</y>
+      <width>121</width>
+      <height>51</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Recruit Miner</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="labelFarmers">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>520</y>
+      <width>121</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Farmers: </string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="labelLumberjacks">
+    <property name="geometry">
+     <rect>
+      <x>130</x>
+      <y>520</y>
+      <width>121</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Lumberjacks:</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="labelMiners">
+    <property name="geometry">
+     <rect>
+      <x>250</x>
+      <y>520</y>
+      <width>121</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Miners:</string>
     </property>
    </widget>
   </widget>

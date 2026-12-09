@@ -9,9 +9,12 @@ CONFIG += c++17
 SOURCES += \
     Building.cpp \
     Farm.cpp \
+    Farmer.cpp \
     House.cpp \
     Kingdom.cpp \
     LumberCamp.cpp \
+    Lumberjack.cpp \
+    Miner.cpp \
     StoneQuarry.cpp \
     main.cpp \
     mainwindow.cpp
@@ -19,10 +22,14 @@ SOURCES += \
 HEADERS += \
     Building.h \
     Farm.h \
+    Farmer.h \
     House.h \
     Kingdom.h \
     LumberCamp.h \
+    Lumberjack.h \
+    Miner.h \
     StoneQuarry.h \
+    Worker.h \
     mainwindow.h
 
 FORMS += \

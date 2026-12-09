@@ -25,12 +25,6 @@ protected:
 
 public:
 
-    /*
-    Vereiste 2: useful and correct abstraction (explain why)
-    Building abstraheert het concept van een gebouw in het kingdom.
-    De concrete implementatie wordt overgelaten aan afgeleide klassen
-    zoals Farm, House, Quarry en LumberCamp.
-    */
     Building(const QString& name, int cost);
 
     virtual ~Building() = default;
