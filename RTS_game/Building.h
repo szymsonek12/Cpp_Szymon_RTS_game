@@ -10,13 +10,6 @@ Vereiste 7: useful and correct base class
 Building is de basisklasse waarvan alle gebouwtypes erven.
 Daardoor kunnen alle gebouwen op een uniforme manier behandeld worden.
 */
-
-/*
-Vereiste 8: useful and correct abstract base class
-Building is abstract omdat een algemeen gebouw niet bestaat
-in het kingdom. Enkel concrete gebouwen zoals Farm, House,
-LumberCamp en Quarry mogen aangemaakt worden.
-*/
 class Building
 {
 protected:
